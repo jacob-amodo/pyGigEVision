@@ -88,6 +88,10 @@ class TestFrameBuffer:
         assert frame.shape == (2, 4)
         assert frame.dtype == np.uint8
 
+    def test_frame_larger_than_2448x2048(self):
+        buf = self._make_buf(2464, 2056, pixel_format=PIXEL_MONO8)
+        assert buf.assemble().shape == (2056, 2464)
+
     def test_missing_packets_padded(self):
         """Missing data should be zero-padded."""
         # 4x4 Mono16 = 32 bytes, split into 2 packets of 16 bytes

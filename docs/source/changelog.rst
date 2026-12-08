@@ -1,6 +1,12 @@
 Changelog
 =========
 
+Unreleased
+----------
+
+- Raised the frame size limit in ``GVSPReceiver`` from 2448x2048 to 5472x3648
+  pixels (20 MP). Frames from a 2464x2056 sensor were being skipped.
+
 Version 0.3.0
 -------------
 

@@ -90,7 +90,7 @@ _GEV_SCSP = 0x0D1C  # stream channel source port register
 _FIREWALL_PACKET_INTERVAL = 10.0  # seconds between firewall packets
 
 # Max pixels sanity check
-_MAX_PIXELS = 2448 * 2048
+_MAX_PIXELS = 5472 * 3648
 
 
 @dataclasses.dataclass(frozen=True)
