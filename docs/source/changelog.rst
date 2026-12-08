@@ -1,6 +1,13 @@
 Changelog
 =========
 
+Unreleased
+----------
+
+- ``parse_first_url`` reads the descriptor address and length as hexadecimal
+  even when they contain only digits. ``Local:cam.zip;40000;9C98`` was read as
+  address 40000 decimal, so the XML fetch failed with ``INVALID_ADDRESS``.
+
 Version 0.3.0
 -------------
 

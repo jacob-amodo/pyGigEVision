@@ -49,9 +49,7 @@ def parse_first_url(url_bytes: bytes) -> tuple[str, int, int]:
         address of the descriptor in camera memory, and *size* is the
         byte length.
 
-        Numeric fields accept both ``0x``-prefixed hex (``0x10000``) and
-        bare hex without a prefix (``ff000``, emitted by some cameras), as
-        well as plain decimal integers.
+        Numeric fields are hexadecimal, with or without a ``0x`` prefix.
 
     Raises
     ------
@@ -72,11 +70,7 @@ def parse_first_url(url_bytes: bytes) -> tuple[str, int, int]:
     """
 
     def _parse_int(field: str) -> int:
-        field = field.strip()
-        try:
-            return int(field, 0)  # 0x-prefixed hex or decimal
-        except ValueError:
-            return int(field, 16)  # bare hex without a prefix, e.g. "ff000"
+        return int(field.strip(), 16)
 
     url = url_bytes.split(b"\x00", 1)[0].decode("ascii", errors="replace")
     parts = url.split(";")
