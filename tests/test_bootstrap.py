@@ -11,7 +11,7 @@ boot_mod = importlib.import_module("pyGigEVision.bootstrap")
 def test_bootstrap_writes_ccp_and_heartbeat_then_fetches_xml():
     fake_client = MagicMock()
     raw_xml = b"<RegisterDescription/>"
-    url = (b"Local:cam.xml;0x10000;%d\x00" % len(raw_xml)).ljust(512, b"\x00")
+    url = (b"Local:cam.xml;0x10000;%x\x00" % len(raw_xml)).ljust(512, b"\x00")
     fake_client.read_mem.side_effect = [url, raw_xml]
 
     with patch.object(boot_mod, "GVCPClient", return_value=fake_client) as gv_cls:
