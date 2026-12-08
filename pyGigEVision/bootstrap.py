@@ -20,7 +20,7 @@ _DEFAULT_HEARTBEAT_MS = 3000
 
 
 def bootstrap(
-    camera_ip: str, heartbeat_ms: int = _DEFAULT_HEARTBEAT_MS
+    camera_ip: str, heartbeat_ms: int = _DEFAULT_HEARTBEAT_MS, decimal_url: bool = False
 ) -> tuple[GVCPClient, bytes]:
     """Connect to a camera, take control, and fetch its GenICam XML.
 
@@ -36,6 +36,9 @@ def bootstrap(
         Heartbeat timeout to write to the camera's
         ``REG_HEARTBEAT_TIMEOUT`` register, in milliseconds.
         Default is ``3000`` (3 seconds).
+    decimal_url : bool, optional
+        Passed to :func:`~pyGigEVision.genicam.parse_first_url`.  Default
+        is ``False``.
 
     Returns
     -------
@@ -63,5 +66,5 @@ def bootstrap(
     client.connect()
     client.write_reg(REG_CCP, _CCP_EXCLUSIVE)
     client.write_reg(REG_HEARTBEAT_TIMEOUT, heartbeat_ms)
-    xml, _filename = fetch_genicam_xml(client)
+    xml, _filename = fetch_genicam_xml(client, decimal_url)
     return client, xml

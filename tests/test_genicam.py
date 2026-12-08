@@ -62,3 +62,8 @@ def test_parse_first_url_bare_hex_with_letters():
 def test_parse_first_url_bare_hex_digits_only():
     fn, addr, size = parse_first_url(b"Local:cam.zip;40000;9C98\x00")
     assert (addr, size) == (0x40000, 0x9C98)
+
+
+def test_parse_first_url_decimal_option():
+    fn, addr, size = parse_first_url(b"Local:cam.xml;4096;0x100\x00", decimal_url=True)
+    assert (addr, size) == (4096, 0x100)

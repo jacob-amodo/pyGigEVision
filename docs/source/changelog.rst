@@ -7,6 +7,8 @@ Unreleased
 - ``parse_first_url`` reads the descriptor address and length as hexadecimal
   even when they contain only digits. ``Local:cam.zip;40000;9C98`` was read as
   address 40000 decimal, so the XML fetch failed with ``INVALID_ADDRESS``.
+  Pass ``decimal_url=True`` to ``parse_first_url``, ``fetch_genicam_xml`` or
+  ``bootstrap`` for a camera that reports decimal.
 
 Version 0.3.0
 -------------

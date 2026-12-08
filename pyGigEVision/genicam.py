@@ -30,7 +30,7 @@ from .standard import REG_FIRST_URL
 logger = logging.getLogger(__name__)
 
 
-def parse_first_url(url_bytes: bytes) -> tuple[str, int, int]:
+def parse_first_url(url_bytes: bytes, decimal_url: bool = False) -> tuple[str, int, int]:
     """Parse the bytes read from REG_FIRST_URL into (filename, addr, size).
 
     Parameters
@@ -40,6 +40,8 @@ def parse_first_url(url_bytes: bytes) -> tuple[str, int, int]:
         string is null-terminated; everything after the first null byte
         is ignored.  Non-ASCII trailing bytes are replaced with the
         Unicode replacement character and then discarded by the null split.
+    decimal_url : bool, optional
+        Read fields without a ``0x`` prefix as decimal.  Default is ``False``.
 
     Returns
     -------
@@ -49,7 +51,8 @@ def parse_first_url(url_bytes: bytes) -> tuple[str, int, int]:
         address of the descriptor in camera memory, and *size* is the
         byte length.
 
-        Numeric fields are hexadecimal, with or without a ``0x`` prefix.
+        Numeric fields are hexadecimal, with or without a ``0x`` prefix,
+        unless *decimal_url* is set.
 
     Raises
     ------
@@ -70,7 +73,7 @@ def parse_first_url(url_bytes: bytes) -> tuple[str, int, int]:
     """
 
     def _parse_int(field: str) -> int:
-        return int(field.strip(), 16)
+        return int(field.strip(), 0 if decimal_url else 16)
 
     url = url_bytes.split(b"\x00", 1)[0].decode("ascii", errors="replace")
     parts = url.split(";")
@@ -82,7 +85,7 @@ def parse_first_url(url_bytes: bytes) -> tuple[str, int, int]:
     return filename, addr, size
 
 
-def fetch_genicam_xml(client: object) -> tuple[bytes, str]:
+def fetch_genicam_xml(client: object, decimal_url: bool = False) -> tuple[bytes, str]:
     """Download the GenICam XML descriptor from a connected camera.
 
     Reads the ``REG_FIRST_URL`` register to locate the descriptor, fetches
@@ -95,6 +98,8 @@ def fetch_genicam_xml(client: object) -> tuple[bytes, str]:
         An open :class:`~pyGigEVision.gvcp.GVCPClient` with control
         privilege.  Must expose a ``read_mem(addr, size)`` method that
         returns ``bytes``.
+    decimal_url : bool, optional
+        Passed to :func:`parse_first_url`.  Default is ``False``.
 
     Returns
     -------
@@ -116,7 +121,7 @@ def fetch_genicam_xml(client: object) -> tuple[bytes, str]:
             print(f"Received {len(xml_bytes)} bytes from '{filename}'")
     """
     url_bytes = client.read_mem(REG_FIRST_URL, 512)
-    filename, addr, size = parse_first_url(url_bytes)
+    filename, addr, size = parse_first_url(url_bytes, decimal_url)
     logger.info("Fetching GenICam descriptor: %s (addr=0x%X, %d bytes)", filename, addr, size)
     data = client.read_mem(addr, size)
 
