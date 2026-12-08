@@ -9,6 +9,9 @@ Unreleased
   address 40000 decimal, so the XML fetch failed with ``INVALID_ADDRESS``.
   Pass ``decimal_url=True`` to ``parse_first_url``, ``fetch_genicam_xml`` or
   ``bootstrap`` for a camera that reports decimal.
+- ``GVSPReceiver`` reads GevSCSP again before each firewall packet while the
+  port is unknown. Some cameras report 0 until the host's stream port is
+  written, so the packet was never sent.
 - ``bootstrap`` disconnects the client when a step after ``connect()`` fails,
   instead of leaving the heartbeat holding the camera's control privilege.
 
